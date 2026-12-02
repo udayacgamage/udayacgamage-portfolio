@@ -1034,6 +1034,56 @@ em,
   border-radius: 5px;
   padding: 30px;
 }
+.enterprise-topology {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(20px, 5vw, 56px);
+  margin: 32px 0 0;
+  padding: clamp(16px, 4vw, 36px);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.enterprise-topology h3 {
+  font-size: clamp(20px, 3vw, 28px);
+}
+
+.enterprise-topology figcaption p {
+  margin-block: 12px 18px;
+  color: var(--muted);
+}
+
+.enterprise-topology-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+}
+
+.enterprise-topology-art {
+  padding: 12px;
+  border-radius: 8px;
+  background: #171d28;
+}
+
+.enterprise-topology-art img {
+  display: block;
+  width: 100%;
+  max-width: 440px;
+  height: auto;
+  margin-inline: auto;
+}
+
+@media (max-width: 760px) {
+  .enterprise-topology {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .enterprise-topology-art {
+    padding: 4px;
+  }
+}
+
 .network-topology > .eyebrow {
   color: var(--accent);
 }

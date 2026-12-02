@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import portrait from "../../public/profile.webp";
 import Projects from "@/components/Projects";
 import BackgroundDetails from "@/components/BackgroundDetails";
@@ -174,6 +175,35 @@ export default function Home() {
             </div>
           </div>
         </div>
+
+        <figure className="enterprise-topology">
+          <figcaption>
+            <h3>Colombo HQ &amp; Kandy branch topology</h3>
+            <p>
+              Both sites connect to an ISP router over separate WAN links. Each
+              site uses two multilayer switches with HSRP for gateway redundancy,
+              ACLs for traffic control, and separate access switches for Admin,
+              IT, and Staff.
+            </p>
+            <div className="enterprise-topology-links">
+              <Link className="text-link" href="/projects/enterprise-network#topology">
+                View project case study →
+              </Link>
+              <a className="text-link" href="/enterprise-network-topology.svg" target="_blank" rel="noopener noreferrer">
+                Open full-size diagram ↗
+              </a>
+            </div>
+          </figcaption>
+          <div className="enterprise-topology-art">
+            <Image
+              src="/enterprise-network-topology.svg"
+              alt="Internet server and ISP router above the Colombo HQ and Kandy branch networks, each with redundant multilayer switches and three departmental access switches."
+              width={360}
+              height={345}
+              unoptimized
+            />
+          </div>
+        </figure>
       </section>
 
       {/* ====================================================================
