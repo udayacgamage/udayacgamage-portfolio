@@ -1,5 +1,6 @@
 "use client";
 import { useState, useEffect } from "react";
+import { usePathname } from "next/navigation";
 import ThemeToggle from "@/components/ThemeToggle";
 
 const NAV_ITEMS = [
@@ -13,6 +14,7 @@ const NAV_ITEMS = [
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("");
+  const home = usePathname() === "/";
 
   useEffect(() => {
     let ticking = false;
@@ -43,12 +45,12 @@ export default function Navbar() {
     window.addEventListener("scroll", handleScroll, { passive: true });
     handleScroll();
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  }, [home]);
 
   return (
     <header className="site-header">
       <nav className="wrap nav" aria-label="Main navigation">
-        <a className="wordmark" href="#home" onClick={() => setOpen(false)}>
+        <a className="wordmark" href={home ? "#home" : "/"} onClick={() => setOpen(false)}>
           udaya<span>.</span>
           <small>CHATHURANGA</small>
         </a>
@@ -56,10 +58,10 @@ export default function Navbar() {
         <div className="nav-right">
           <div id="nav-links" className={`nav-links ${open ? "is-open" : ""}`}>
             {NAV_ITEMS.map((item) => {
-              const isActive = activeSection === item.id;
+              const isActive = home && activeSection === item.id;
               return (
                 <a
-                  href={item.href}
+                  href={home ? item.href : `/${item.href}`}
                   key={item.href}
                   onClick={() => setOpen(false)}
                   className={isActive ? "active" : ""}

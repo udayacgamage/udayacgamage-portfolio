@@ -5,12 +5,21 @@ export default function ProjectThumbnail({ project, name }: Props) {
   const mobile = project === "UCHAT-app" || project === "Frame-social-media-app" || project === "Ceylona";
   return (
     <div className={`project-thumbnail thumbnail-${project}`}>
-      <svg viewBox="0 0 640 360" role="img" aria-label={`${name} interface concept illustration`}>
+      <svg viewBox="0 0 640 360" role="img" aria-label={project === "enterprise-network" ? "Colombo and Kandy campuses connected through an ISP router" : `${name} interface concept illustration`}>
         <g className="thumbnail-interface">
           <rect x={mobile ? 208 : 54} y="40" width={mobile ? 224 : 532} height="300" rx={mobile ? 26 : 12} fill="#141e25" stroke="#ffffff30" />
           <text x={mobile ? 230 : 78} y="73" fill="#edf4f5" fontSize="13" fontFamily="sans-serif" fontWeight="600">{name}</text>
           <circle cx={mobile ? 406 : 560} cy="68" r="5" fill="currentColor" />
           <path d={mobile ? "M224 90H416" : "M70 90H570"} stroke="#ffffff18" />
+          {project === "enterprise-network" && <>
+            <path d="M320 140v20h-130v27m130-27h130v27M190 220v18m260-18v18m-260 0h-47v18m47-18h47v18m213-18h-47v18m47-18h47v18" stroke="#92b6aa" strokeWidth="2" fill="none" />
+            {[[320, 124, "ISP"], [190, 203, "COLOMBO HQ"], [450, 203, "KANDY BRANCH"]].map(([x, y, label]) => <g key={label}>
+              <rect x={Number(x)-62} y={Number(y)-17} width="124" height="34" rx="7" fill="#243c43" stroke="#92b6aa" />
+              <text x={x} y={Number(y)+4} className="thumbnail-label" textAnchor="middle">{label}</text>
+            </g>)}
+            {[143, 237, 403, 497].map((x) => <rect key={x} x={x-26} y="256" width="52" height="24" rx="5" fill="#3a655e" stroke="#92b6aa" />)}
+            <text x="320" y="317" className="thumbnail-label" textAnchor="middle">DUAL DISTRIBUTION SWITCHES AT EACH SITE</text>
+          </>}
           {project === "Ceylona" && <>
             <text x="230" y="115" className="thumbnail-label">YOUR SRI LANKA JOURNEY</text>
             <rect x="228" y="133" width="184" height="135" rx="8" fill="#25473e" />
@@ -78,7 +87,7 @@ export default function ProjectThumbnail({ project, name }: Props) {
           </>}
         </g>
       </svg>
-      <span className="thumbnail-caption">Interface concept</span>
+      <span className="thumbnail-caption">{project === "enterprise-network" ? "Topology schematic" : "Interface concept"}</span>
       <span className="thumbnail-open" aria-hidden="true">Explore project ↗</span>
     </div>
   );

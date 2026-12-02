@@ -8,6 +8,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 1,
     },
+    {
+      url: "https://www.udayacgamage.dev/projects/enterprise-network",
+    },
   ];
 }
 

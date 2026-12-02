@@ -1,9 +1,20 @@
 "use client";
 import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import Link from "next/link";
 import ProjectThumbnail from "@/components/ProjectThumbnail";
 
 const projects = [
+  {
+    name: "Multi-Site Enterprise Network",
+    category: "Networking & IoT",
+    type: "CISCO PACKET TRACER LAB",
+    tagline: "Redundant campus LANs for Colombo and Kandy",
+    description:
+      "A two-site enterprise network with segmented VLANs, redundant gateways, dynamic routing, and controlled internet access. The case study includes topology, configuration, and test evidence.",
+    tags: ["Packet Tracer", "HSRP", "OSPF", "LACP", "ACLs"],
+    caseStudy: "/projects/enterprise-network",
+  },
   {
     name: "Cloudpath",
     category: "Networking & IoT",
@@ -130,7 +141,11 @@ export default function Projects() {
       <p className="sr-only" role="status">{visible.length} projects shown</p>
       <motion.div layout={!reduceMotion} className="project-grid">
         <AnimatePresence initial={false} mode="popLayout">
-        {visible.map((p) => (
+        {visible.map((p) => {
+          const href = p.caseStudy ?? `https://github.com/udayacgamage/${p.repo}`;
+          const external = p.caseStudy ? {} : { target: "_blank", rel: "noopener noreferrer" };
+          const action = p.caseStudy ? "Read Case Study" : "View Repository";
+          return (
           <motion.article
             className="project-card project-card-visual" key={p.name}
             layout={!reduceMotion}
@@ -139,22 +154,20 @@ export default function Projects() {
             exit={{ opacity: 0, scale: reduceMotion ? 1 : 0.98 }}
             transition={{ duration: reduceMotion ? 0 : 0.32, ease: [0.22, 1, 0.36, 1] }}
           >
-            <a className="project-thumbnail-link" href={`https://github.com/udayacgamage/${p.repo}`} target="_blank" rel="noopener noreferrer" aria-label={`Explore ${p.name} on GitHub`}>
-              <ProjectThumbnail project={p.repo} name={p.name} />
-            </a>
+            <Link className="project-thumbnail-link" href={href} {...external} aria-label={`${action} for ${p.name}`}>
+              <ProjectThumbnail project={p.repo ?? "enterprise-network"} name={p.name} />
+            </Link>
             <div>
               <div className="project-card-header">
                 <span className="eyebrow">{p.type}</span>
-                <a
-                  href={`https://github.com/udayacgamage/${p.repo}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <Link
+                  href={href}
+                  {...external}
                   className="project-link-icon"
-                  title={`Open ${p.name} on GitHub`}
-                  aria-label={`Open ${p.name} repository`}
+                  aria-label={`${action} for ${p.name}`}
                 >
                   ↗
-                </a>
+                </Link>
               </div>
 
               <h3 className="project-title">{p.name}</h3>
@@ -168,17 +181,17 @@ export default function Projects() {
                   <span key={t}>{t}</span>
                 ))}
               </div>
-              <a
+              <Link
                 className="project-action-link"
-                href={`https://github.com/udayacgamage/${p.repo}`}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={href}
+                {...external}
               >
-                View Repository ↗
-              </a>
+                {action} ↗
+              </Link>
             </div>
           </motion.article>
-        ))}
+          );
+        })}
         </AnimatePresence>
       </motion.div>
     </section>
