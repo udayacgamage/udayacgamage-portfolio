@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import Link from "next/link";
+import ProjectCube from "@/components/ProjectCube";
 import ProjectThumbnail from "@/components/ProjectThumbnail";
 
 const projects = [
@@ -118,6 +119,8 @@ export default function Projects() {
           All repositories ↗
         </a>
       </div>
+
+      <ProjectCube projects={[projects[0], projects[1], projects[2], projects[3]]} />
 
       <div className="filters" aria-label="Filter projects">
         {[
