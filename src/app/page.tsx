@@ -189,17 +189,17 @@ export default function Home() {
               <Link className="text-link" href="/projects/enterprise-network#topology">
                 View project case study →
               </Link>
-              <a className="text-link" href="/enterprise-network-topology.svg" target="_blank" rel="noopener noreferrer">
+              <a className="text-link" href="/enterprise-network/topology-overview.png" target="_blank" rel="noopener noreferrer">
                 Open full-size diagram ↗
               </a>
             </div>
           </figcaption>
           <div className="enterprise-topology-art">
             <Image
-              src="/enterprise-network-topology.svg"
-              alt="Internet server and ISP router above the Colombo HQ and Kandy branch networks, each with redundant multilayer switches and three departmental access switches."
-              width={360}
-              height={345}
+              src="/enterprise-network/topology-overview.png"
+              alt="The ISP router links Colombo HQ and Kandy Branch. Each site has redundant multilayer switches, three departmental access switches, and a local server."
+              width={1062}
+              height={748}
               unoptimized
             />
           </div>

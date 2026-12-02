@@ -19,6 +19,13 @@
 .figure { margin: 0; border: 1px solid var(--line); border-radius: .8rem; padding: clamp(.7rem, 2vw, 1.4rem); }
 .figure figcaption { margin-top: .75rem; color: var(--muted); font-size: .87rem; }
 .figure img { display: block; width: 100%; height: auto; }
+.screenshot { min-width: 0; }
+.screenshot > a { display: grid; gap: .55rem; }
+.screenshot img { border-radius: .4rem; }
+.screenshot figcaption strong { display: block; color: var(--ink); }
+.screenshot figcaption p { margin-top: .3rem; }
+.zoom { justify-self: end; color: var(--accent); font-size: .85rem; text-decoration: underline; text-underline-offset: .2em; }
+.screenshotGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 .wan, .access { display: flex; justify-content: center; gap: clamp(.3rem, 2vw, .85rem); align-items: center; }
 .wan span, .access span { display: grid; gap: .2rem; min-width: 0; text-align: center; border-radius: .45rem; padding: .55rem; font-weight: 650; background: color-mix(in srgb, var(--accent) 12%, var(--paper)); }
 .wan i { font-style: normal; color: var(--muted); }
@@ -48,7 +55,7 @@
 
 @media (max-width: 650px) {
   .study { width: calc(100% - 32px); }
-  .sitePair, .split { grid-template-columns: 1fr; }
+  .sitePair, .split, .screenshotGrid { grid-template-columns: 1fr; }
   .stats div { padding-inline: .45rem; }
   .table table { min-width: 31rem; }
 }

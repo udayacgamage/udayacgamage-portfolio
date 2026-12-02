@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import topology from "./topology.jpg";
 import { cliChecks, developmentPhases, inventory, projectPath, stormControlEvidence, technologyStack, tests, vlans } from "./network-data";
 import styles from "./network.module.css";
 
@@ -34,6 +33,37 @@ function EvidenceSlot({ title, children }: { title: string; children: string }) 
   return <div className={styles.slot}><strong>{title}</strong><p>{children}</p></div>;
 }
 
+const evidenceScreenshots = [
+  ["isp-router-links", "ISP router links", "The three routed interfaces show up/up, and CDP lists HQ-R1 and BR-R1."],
+  ["branch-router-links", "Kandy branch router links", "BR-R1 shows three routed interfaces up/up and discovers both branch multilayer switches and the ISP router."],
+  ["hq-staff-switch", "Colombo Staff access switch", "HQ-ASW3 shows Staff ports in VLAN 30, the server port in VLAN 40, two connected trunks, and unused ports disabled in VLAN 998."],
+  ["branch-staff-switch", "Kandy Staff access switch", "BR-ASW3 shows the matching Staff and server VLAN assignments and two connected trunks."],
+  ["hq-admin-dhcp", "Colombo Admin DHCP lease", "HQ-ADMIN1 received 10.1.10.102/24, with gateway 10.1.10.1 and DNS server 10.1.40.10."],
+  ["hq-staff-reachability", "Colombo Staff reachability", "HQ-STAFF1 reached its gateway and local services server. All four probes to the Admin gateway returned destination unreachable."],
+];
+
+function Screenshot({ file, title, detail, width, height }: {
+  file: string;
+  title: string;
+  detail: string;
+  width: number;
+  height: number;
+}) {
+  const src = `/enterprise-network/${file}.png`;
+  return (
+    <figure className={`${styles.figure} ${styles.screenshot}`}>
+      <a href={src} target="_blank" rel="noopener noreferrer" aria-label={`Open full-size screenshot: ${title}`}>
+        <Image src={src} width={width} height={height} alt={title} unoptimized />
+        <span className={styles.zoom}>Open full size ↗</span>
+      </a>
+      <figcaption>
+        <strong>{title}</strong>
+        <p>{detail}</p>
+      </figcaption>
+    </figure>
+  );
+}
+
 export default function EnterpriseNetwork() {
   return (
     <article className={`wrap ${styles.study}`} id="home">
@@ -61,6 +91,20 @@ export default function EnterpriseNetwork() {
       <section id="topology">
         <h2>Topology and inventory</h2>
         <p>Each site has one WAN router, a pair of multilayer switches, and three dual-homed access switches. Each access switch serves one department. The third access switch also connects the local services server.</p>
+        <Screenshot
+          file="topology-overview"
+          title="Colombo HQ and Kandy Branch schematic"
+          detail="Follow the links from the shared ISP through each site’s router, redundant multilayer switches, and departmental access switches."
+          width={1062}
+          height={748}
+        />
+        <Screenshot
+          file="packet-tracer-topology"
+          title="Cisco Packet Tracer logical workspace"
+          detail="The full lab canvas includes both campuses, their workstations and local servers, and the simulated internet server."
+          width={1355}
+          height={640}
+        />
         <figure className={styles.figure}>
           <div className={styles.wan}>
             <span>HQ-R1<small>Colombo edge</small></span><i aria-hidden="true">↔</i>
@@ -85,10 +129,6 @@ export default function EnterpriseNetwork() {
             ))}
           </div>
           <figcaption>Campus switching and access schematic, simplified from the Packet Tracer logical workspace.</figcaption>
-        </figure>
-        <figure className={styles.figure}>
-          <Image src={topology} sizes="(max-width: 650px) 100vw, 1000px" alt="Cisco Packet Tracer lab showing the ISP router and internet test server above the mirrored Colombo and Kandy campuses, each with two multilayer switches, three access switches, six PCs, and a server." />
-          <figcaption>Packet Tracer logical workspace from the saved lab. The capture was cropped to the topology canvas.</figcaption>
         </figure>
         <DataTable title="Device inventory" columns={["Role", "Count", "Devices or assignment"]} rows={inventory} />
       </section>
@@ -117,7 +157,12 @@ export default function EnterpriseNetwork() {
 
       <section id="evidence">
         <h2>Test evidence and performance</h2>
-        <p>I confirmed completion of Phase 10. The record below shows which outcomes have supporting output, which were reported or summarized earlier, and which still need captures. Phase 11 acceptance remains open.</p>
+        <p>These Packet Tracer captures document representative checks from the lab. The register below tracks the remaining Phase 11 validation.</p>
+        <div className={styles.screenshotGrid}>
+          {evidenceScreenshots.map(([file, title, detail]) => (
+            <Screenshot key={file} file={file} title={title} detail={detail} width={877} height={866} />
+          ))}
+        </div>
         <DataTable title="Phase 11 test register" columns={["Test", "Area", "Evidence status", "Outcome or next capture"]} rows={tests.map(([id, ...row]) => [`TC-${id}`, ...row])} />
         <h3>Directly supplied CLI output</h3>
         <p>The BR-ASW3 console transcript shows the simulator rejecting the dual-threshold broadcast command and the attempted multicast command on Fa0/1–2.</p>
@@ -129,7 +174,7 @@ export default function EnterpriseNetwork() {
         <p>Both samples reached the simulated server. The sample sizes differ, and the first sample contains a high maximum. The original console images and repeat measurements are pending. Packet Tracer RTT reflects the simulation, and these samples provide no throughput or failover measurements.</p>
         <div className={styles.split}>
           <EvidenceSlot title="Capture slot · Routing and redundancy">OSPF neighbors, HSRP roles, Po1 members, and before, during, and after snapshots for each failover.</EvidenceSlot>
-          <EvidenceSlot title="Capture slot · Security and services">TC-09 screenshot and counters, DHCP snooping bindings, port security, NAT translations, and DNS and HTTP checks.</EvidenceSlot>
+          <EvidenceSlot title="Capture slot · Security and services">ACL counters and remaining Staff and SSH tests, DHCP snooping bindings, port security, NAT translations, and DNS and HTTP checks.</EvidenceSlot>
           <EvidenceSlot title="Capture slot · Performance and persistence">Original ping logs, comparable 100-packet samples in both directions, measured recovery, and reboot verification.</EvidenceSlot>
         </div>
       </section>

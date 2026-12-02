@@ -38,15 +38,15 @@ export const inventory = [
 ];
 
 export const tests = [
-  ["01", "Physical connectivity", "Topology inspected", "The saved Packet Tracer file shows the routers, switch tiers, clients, and servers. Interface and CDP outputs remain pending."],
-  ["02", "VLANs and trunks", "Pending", "Capture the VLAN database, allowed lists, and matching native VLANs."],
+  ["01", "Physical connectivity", "Topology and router captures", "The topology is visible, and ISP-R1 and BR-R1 show routed interfaces up/up with expected CDP peers."],
+  ["02", "VLANs and trunks", "Partial capture", "The Staff access switches show Staff and server VLAN assignments and connected trunks. The complete VLAN database, allowed lists, and native VLAN checks remain open."],
   ["03", "STP and EtherChannel", "Pending", "Capture root roles and Po1 in use with both LACP members bundled."],
-  ["04", "DHCP", "Pending", "Capture all client leases, DNS settings, gateways, and access-switch bindings."],
+  ["04", "DHCP", "HQ Admin lease captured", "HQ-ADMIN1 received an IPv4 lease, default gateway, and DNS server. Other client leases and access-switch bindings remain open."],
   ["05", "Inter-VLAN routing", "Pending", "Test permitted Admin-to-IT traffic at both sites and record the targets and outcomes."],
   ["06", "OSPF and cross-site routing", "Pending", "Capture neighbors, learned routes, and traceroutes in both directions."],
   ["07", "DNS and HTTP", "Pending", "Capture local, remote, and simulated internet hostname lookups and page loads."],
   ["08", "PAT and exemption", "Pending", "Verify each expected inside-global address and confirm internal traffic produces no translation."],
-  ["09", "Staff ACL and SSH", "Partially reported", "The earlier review reported three HQ Staff checks and transcribed a destination-unreachable reply from 172.16.1.2. Original image, ACL match counters, remaining Staff checks, and positive and negative SSH tests are pending."],
+  ["09", "Staff ACL and SSH", "HQ Staff probes captured", "HQ-STAFF1 reached its gateway and local services server. Its Admin gateway probes returned destination unreachable. ACL counters, remaining Staff checks, and SSH tests remain open."],
   ["10", "Layer 2 safeguards", "Direct output and user confirmation", "BR-ASW3 CLI directly records two rejected storm-control commands. Single-threshold broadcast configuration was user-confirmed. Suppression and the remaining Layer 2 control results await captures."],
   ["11", "HSRP failover", "Pending", "Capture active/standby at baseline, gateway takeover, packet loss, and restored roles."],
   ["12", "EtherChannel failover", "Pending", "Verify Po1 stays up with one member down, then verify both members after restoration."],
