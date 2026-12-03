@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import portrait from "../../public/profile.webp";
+import HighlightGlobe from "@/components/HighlightGlobe";
 import Projects from "@/components/Projects";
 import BackgroundDetails from "@/components/BackgroundDetails";
 
@@ -289,6 +290,8 @@ export default function Home() {
       </section>
 
       <BackgroundDetails />
+
+      <HighlightGlobe />
 
       {/* ====================================================================
           06 CONTACT

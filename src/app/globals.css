@@ -7,6 +7,9 @@
   --font-mono: var(--font-jetbrains), monospace;
 }
 :root {
+  --font-inter: "Inter";
+  --font-newsreader: "Newsreader";
+  --font-jetbrains: "JetBrains Mono";
   --paper: #f7f7f2;
   --ink: #202923;
   --muted: #626a62;

@@ -39,7 +39,7 @@ export default function BackgroundDetails() {
               <li><span className="credential-state">Completed</span><h4>AWS Certified Cloud Practitioner</h4><p>Amazon Web Services</p></li>
               <li><span className="credential-state">Completed · 2026</span><h4>DevOps Foundations: Continuous Delivery / Continuous Integration</h4><p>LinkedIn Learning</p></li>
               <li><span className="credential-state">Completed · 2026</span><h4>Security in the 6G Era</h4><p>IEEE ComSoc Student Branch Chapter, USJ</p></li>
-              <li><span className="credential-state in-progress">In progress</span><h4>Cisco Networking Academy</h4><p>Networking Basics · Introduction to Cybersecurity · Cisco Network Support and Security</p></li>
+              <li><span className="credential-state in-progress">In progress</span><h4>Cisco Networking Academy</h4><p>Networking Basics · Cisco Network Support and Security</p></li>
             </ul>
           </div>
           <div className="community-details">

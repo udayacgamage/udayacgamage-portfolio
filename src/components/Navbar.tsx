@@ -8,6 +8,7 @@ const NAV_ITEMS = [
   { label: "Networking", href: "#networking", id: "networking" },
   { label: "Work", href: "#projects", id: "projects" },
   { label: "Skills", href: "#skills", id: "skills" },
+  { label: "Highlights", href: "#highlights", id: "highlights" },
   { label: "Contact ↗", href: "#contact", id: "contact" },
 ];
 
@@ -21,16 +22,15 @@ export default function Navbar() {
     const handleScroll = () => {
       if (!ticking) {
         window.requestAnimationFrame(() => {
-          const sections = ["about", "networking", "projects", "skills", "contact"];
           const trigger = window.scrollY + 160;
           let current = "";
-          for (const s of sections) {
-            const el = document.getElementById(s);
+          for (const { id } of NAV_ITEMS) {
+            const el = document.getElementById(id);
             if (el) {
               const top = el.offsetTop;
               const h = el.offsetHeight;
               if (trigger >= top && trigger < top + h) {
-                current = s;
+                current = id;
                 break;
               }
             }
