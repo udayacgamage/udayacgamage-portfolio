@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import type { mountHighlightEarth } from "./highlight-earth";
 import styles from "./HighlightGlobe.module.css";
 
 const milestones = [
@@ -12,15 +13,12 @@ const milestones = [
   { title: "Problem Solving Fundamentals", date: "July 2026", issuer: "IEEE CS Student Branch Chapter, USJ · Time and space complexity", mark: "O(n)", label: "Algorithms" },
 ];
 
-const rings = [
-  { latitude: -65, count: 5 }, { latitude: -33, count: 9 },
-  { latitude: 0, count: 12 }, { latitude: 33, count: 9 }, { latitude: 65, count: 5 },
-];
-
 export default function HighlightGlobe() {
   const [selected, setSelected] = useState(0);
   const [playing, setPlaying] = useState(false);
   const globe = useRef<HTMLDivElement>(null);
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const earth = useRef<ReturnType<typeof mountHighlightEarth>>(undefined);
   const yaw = useRef(0);
   const drag = useRef<{ start: number; yaw: number } | null>(null);
   const moved = useRef(false);
@@ -28,6 +26,7 @@ export default function HighlightGlobe() {
   function rotate(angle: number) {
     yaw.current = angle;
     globe.current?.style.setProperty("--yaw", angle + "deg");
+    earth.current?.rotate(angle);
   }
 
   function select(index: number) {
@@ -43,6 +42,30 @@ export default function HighlightGlobe() {
     sync();
     preference.addEventListener("change", sync);
     return () => preference.removeEventListener("change", sync);
+  }, []);
+
+  useEffect(() => {
+    if (!canvas.current) return;
+    const surface = canvas.current;
+    let disposed = false;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      void import("./highlight-earth")
+        .then(({ mountHighlightEarth }) => {
+          if (!disposed) earth.current = mountHighlightEarth(surface, yaw.current);
+        })
+        .catch(() => {
+          // The static Earth surface remains visible if WebGL cannot load.
+        });
+    }, { rootMargin: "160px" });
+    observer.observe(surface);
+    return () => {
+      disposed = true;
+      observer.disconnect();
+      earth.current?.dispose();
+      earth.current = undefined;
+    };
   }, []);
 
   useEffect(() => {
@@ -90,17 +113,23 @@ export default function HighlightGlobe() {
           onPointerCancel={() => { drag.current = null; }}
           onLostPointerCapture={() => { drag.current = null; }}
           onPointerLeave={() => { if (!moved.current) drag.current = null; }}>
+          <div className={styles.orbit} />
+          <div className={styles.earth}>
+            <canvas ref={canvas} />
+          </div>
           <div ref={globe} className={styles.globe}>
-            {rings.map(({ latitude, count }) => Array.from({ length: count }, (_, i) => {
-              const milestone = latitude === 0 && i % 2 === 0 ? i / 2 : -1;
-              const item = milestones[milestone];
-              return <div key={latitude + "/" + i}
-                className={styles.tile} data-feature={item ? milestone % 3 : undefined}
-                style={{ transform: `rotateY(${i * 360 / count}deg) rotateX(${latitude}deg) translateZ(var(--radius))` }}
-                onClick={item ? () => { if (!moved.current) select(milestone); } : undefined}>
-                {item && <><b>{item.mark}</b><small>{item.label}</small></>}
-              </div>;
-            }))}
+            {milestones.map((item, index) => (
+              <div
+                key={item.title}
+                className={styles.tile}
+                data-selected={selected === index}
+                style={{ transform: `rotateY(${index * 60}deg) translateZ(var(--radius))` }}
+                onClick={() => { if (!moved.current) select(index); }}
+              >
+                <b>{item.mark}</b>
+                <small>{item.label}</small>
+              </div>
+            ))}
           </div>
         </div>
         <div className={styles.details}>
@@ -115,6 +144,9 @@ export default function HighlightGlobe() {
             <button type="button" aria-label="Next highlight" onClick={() => select(selected + 1)}>→</button>
             <button type="button" onClick={() => setPlaying(!playing)}>{playing ? "Pause" : "Spin"}</button>
           </div>
+          <a className={styles.credit} href="https://svs.gsfc.nasa.gov/2915/">
+            Earth imagery · NASA/GSFC
+          </a>
         </div>
       </div>
     </section>
