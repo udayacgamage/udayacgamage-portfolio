@@ -60,7 +60,7 @@ export default function ProjectCube({ projects }: { projects: readonly [CubeProj
           <div className={styles.cube} style={{ transform: `rotateY(${-90 * turn - 16}deg)` }}>
             {projects.map((project, index) => (
               <div className={styles.face} key={project.name} style={{ "--face-angle": `${index * 90}deg` } as CSSProperties}>
-                {project.caseStudy ? (
+                {project.caseStudy === "/projects/enterprise-network" ? (
                   <Image
                     src="/enterprise-network/topology-overview.png"
                     alt=""

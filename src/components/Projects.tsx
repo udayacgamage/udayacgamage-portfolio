@@ -16,6 +16,7 @@ const projects = [
       "A network administration workspace built with Next.js and FastAPI. It probes devices in authorized subnets, stores latency and loss history, raises deduplicated outage alerts, and supports SNMPv3 bandwidth, LLDP topology, and role-based access.",
     tags: ["Next.js", "FastAPI", "SQLite", "PostgreSQL", "SNMPv3", "ICMP"],
     repo: "NetSphere",
+    caseStudy: "/projects/netsphere",
   },
   {
     name: "Multi-Site Enterprise Network",

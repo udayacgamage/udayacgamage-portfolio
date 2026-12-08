@@ -11,6 +11,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     {
       url: "https://www.udayacgamage.dev/projects/enterprise-network",
     },
+    {
+      url: "https://www.udayacgamage.dev/projects/netsphere",
+    },
   ];
 }
 
