@@ -1,7 +1,54 @@
 import type { Metadata } from "next";
+import { Inter, JetBrains_Mono, Newsreader } from "next/font/google";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import "./globals.css";
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const newsreader = Newsreader({
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  variable: "--font-newsreader",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-jetbrains",
+  display: "swap",
+});
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      name: "Udaya Chathuranga",
+      url: "https://www.udayacgamage.dev",
+      image: "https://www.udayacgamage.dev/profile.webp",
+      jobTitle: "BICT (Honours) Undergraduate — Network Technology",
+      alumniOf: {
+        "@type": "CollegeOrUniversity",
+        name: "University of Sri Jayewardenepura",
+      },
+      sameAs: [
+        "https://github.com/udayacgamage",
+        "https://www.linkedin.com/in/udaya-chathuranga/",
+        "https://x.com/udayacgamage",
+      ],
+    },
+    {
+      "@type": "WebSite",
+      name: "Udaya Chathuranga",
+      url: "https://www.udayacgamage.dev",
+    },
+  ],
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.udayacgamage.dev"),
@@ -14,9 +61,13 @@ export const metadata: Metadata = {
     description:
       "Network engineering, IoT telemetry pipelines, and software development portfolio of Udaya Chathuranga.",
     type: "website",
-    images: [{ url: "/profile.jpg", alt: "Udaya Chathuranga" }],
   },
-  twitter: { card: "summary", images: ["/profile.jpg"] },
+  twitter: {
+    card: "summary_large_image",
+    title: "Udaya Chathuranga — Networking, Security & Development",
+    description:
+      "Network engineering, IoT telemetry pipelines, and software development portfolio of Udaya Chathuranga.",
+  },
 };
 
 export default function RootLayout({
@@ -25,14 +76,15 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      className={`${inter.variable} ${newsreader.variable} ${jetbrainsMono.variable}`}
       data-theme="dark"
       suppressHydrationWarning
     >
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        {/* eslint-disable-next-line @next/next/no-page-custom-font -- The App Router root layout applies to every page. */}
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;family=JetBrains+Mono:wght@100..800&amp;family=Newsreader:ital,wght@0,200..800;1,200..800&amp;display=swap" />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
         <script
           dangerouslySetInnerHTML={{
             __html: `
