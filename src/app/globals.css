@@ -2147,7 +2147,7 @@ em,
 /* Shared finishing rules for the current editorial layout. */
 .wrap { max-width: 1120px; }
 body::before { display: none; }
-.hero { padding-block: 72px 64px; }
+.hero { padding-block: 28px 56px; }
 .hero h1.hero-name {
   font-size: clamp(2.75rem, 6.4vw, 5rem);
   line-height: 1.08;
@@ -2182,7 +2182,7 @@ body::before { display: none; }
 .footer-surprise-hint { display: none; }
 @media (max-width: 760px) {
   .wrap { width: calc(100% - 40px); }
-  .hero { padding-block: 40px; }
+  .hero { padding-block: 24px 40px; }
   .hero-status-row { font-size: 9px; letter-spacing: .1em; }
   .hero .portrait-frame { max-width: 320px; }
   .section { padding-block: 40px; }
