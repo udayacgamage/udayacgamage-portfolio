@@ -2220,6 +2220,7 @@ body::before { display: none; }
   background: #203b36;
   isolation: isolate;
 }
+.thumbnail-NetSphere { color: #7fd4a8; background: #1c352f; }
 .thumbnail-IOT-bridge-app { color: #88cce4; background: #203641; }
 .thumbnail-UCHAT-app { color: #b9acf1; background: #332e48; }
 .thumbnail-Frame-social-media-app { color: #f1c7a4; background: #483c34; }

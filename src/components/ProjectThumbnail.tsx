@@ -11,6 +11,17 @@ export default function ProjectThumbnail({ project, name }: Props) {
           <text x={mobile ? 230 : 78} y="73" fill="#edf4f5" fontSize="13" fontFamily="sans-serif" fontWeight="600">{name}</text>
           <circle cx={mobile ? 406 : 560} cy="68" r="5" fill="currentColor" />
           <path d={mobile ? "M224 90H416" : "M70 90H570"} stroke="#ffffff18" />
+          {project === "NetSphere" && <>
+            {[[80,"REACHABLE","14 / 14"],[247,"AVG LATENCY","12.4 ms"],[414,"SUBNETS","3 ACTIVE"]].map(([x,label,val]) => <g key={label}>
+              <rect x={x} y="108" width="145" height="58" rx="8" fill="#ffffff08" />
+              <text x={Number(x)+12} y="128" className="thumbnail-label">{label}</text>
+              <text x={Number(x)+12} y="151" fill="currentColor" fontSize="14" fontFamily="sans-serif" fontWeight="600">{val}</text>
+            </g>)}
+            {[196,226,256,286].map(y => <path key={y} d={`M80 ${y}H558`} stroke="#ffffff10" />)}
+            <path className="thumbnail-signal" d="M80 258L116 252L152 256L188 232L224 246L260 242L296 206L332 244L368 240L404 248L440 220L476 238L512 234L558 228" fill="none" stroke="currentColor" strokeWidth="3" strokeLinejoin="round" />
+            {[188,296,440].map((x,i) => <circle key={x} cx={x} cy={[232,206,220][i]} r="4" fill="currentColor" />)}
+            <text x="80" y="318" className="thumbnail-label">ICMP &amp; SNMPV3 MONITORING / LLDP</text>
+          </>}
           {project === "enterprise-network" && <>
             <path d="M320 140v20h-130v27m130-27h130v27M190 220v18m260-18v18m-260 0h-47v18m47-18h47v18m213-18h-47v18m47-18h47v18" stroke="#92b6aa" strokeWidth="2" fill="none" />
             {[[320, 124, "ISP"], [190, 203, "COLOMBO HQ"], [450, 203, "KANDY BRANCH"]].map(([x, y, label]) => <g key={label}>

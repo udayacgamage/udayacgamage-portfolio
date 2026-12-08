@@ -261,7 +261,7 @@ export default function Home() {
                 <h3>Networking &amp; Infrastructure</h3>
                 <p>
                   Cisco IOS, Packet Tracer, OSPF, VLANs, STP, NAT, DHCP, ACLs,
-                  TCP/IP, Wireshark, MQTT, and wireless networking (IEEE 802.11).
+                  TCP/IP, ICMP, SNMPv3, LLDP, Wireshark, MQTT, and wireless networking (IEEE 802.11).
                 </p>
               </div>
               <div className="skill">
@@ -275,7 +275,7 @@ export default function Home() {
                 <span className="eyebrow">03 /</span>
                 <h3>Web Systems &amp; Databases</h3>
                 <p>
-                  Next.js, React, Node.js, Express, PostgreSQL, MongoDB, Prisma ORM, Git, and RESTful APIs.
+                  Next.js, React, FastAPI, Node.js, Express, PostgreSQL, SQLite, MongoDB, Prisma ORM, Git, and RESTful APIs.
                 </p>
               </div>
               <div className="skill">

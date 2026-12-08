@@ -7,6 +7,17 @@ import ProjectThumbnail from "@/components/ProjectThumbnail";
 
 const projects = [
   {
+    name: "NetSphere",
+    category: "Networking & IoT",
+    additionalCategory: "Web applications",
+    type: "NETWORK MONITORING PLATFORM",
+    tagline: "Live ICMP monitoring and device inventory",
+    description:
+      "A network administration workspace built with Next.js and FastAPI. It probes devices in authorized subnets, stores latency and loss history, raises deduplicated outage alerts, and supports SNMPv3 bandwidth, LLDP topology, and role-based access.",
+    tags: ["Next.js", "FastAPI", "SQLite", "PostgreSQL", "SNMPv3", "ICMP"],
+    repo: "NetSphere",
+  },
+  {
     name: "Multi-Site Enterprise Network",
     category: "Networking & IoT",
     type: "CISCO PACKET TRACER LAB",
